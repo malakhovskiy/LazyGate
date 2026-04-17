@@ -1,0 +1,19 @@
+# config.yaml
+hardware:
+  check_interval_ms: 500
+  mock_mode: true
+  mock_pattern: "sine" # Patterns: 'sine', 'random', 'spikes'
+
+profiles:
+  normal:
+    threshold_gpu_percent: 0
+    max_tokens_modifier: 1.0 # 100% of the originally requested tokens
+    system_prompt_append: ""
+  tired:
+    threshold_gpu_percent: 75
+    max_tokens_modifier: 0.7 # Reduce max_tokens down to 70%
+    system_prompt_append: "Be extremely concise and direct."
+  extremely_lazy:
+    threshold_gpu_percent: 90
+    max_tokens_modifier: 0.3 # Reduce max_tokens down to 30%
+    system_prompt_append: "Provide extremely short answers only. No explanations. Code only if asked."

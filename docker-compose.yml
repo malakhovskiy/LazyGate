@@ -1,0 +1,39 @@
+version: '3.8'
+
+services:
+  lazygate:
+    build: .
+    container_name: lazygate-proxy
+    ports:
+      - "8000:8000"
+    environment:
+      # Optional: pass upstream vLLM address via env vars
+      - UPSTREAM_URL=http://host.docker.internal:8080/v1
+    volumes:
+      - ./config.yaml:/app/config.yaml
+    # Optional: Deploy with GPU mounting to read NVML native hardware specs
+    # deploy:
+    #   resources:
+    #     reservations:
+    #       devices:
+    #         - driver: nvidia
+    #           count: all
+    #           capabilities: [gpu]
+
+  prometheus:
+    image: prom/prometheus:latest
+    container_name: lazygate-prometheus
+    ports:
+      - "9090:9090"
+    volumes:
+      - ./prometheus.yml:/etc/prometheus/prometheus.yml
+    
+  grafana:
+    image: grafana/grafana:latest
+    container_name: lazygate-grafana
+    ports:
+      - "3000:3000"
+    environment:
+      - GF_SECURITY_ADMIN_PASSWORD=admin
+    depends_on:
+      - prometheus
